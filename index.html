@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxi Horizon Strasbourg – Taxi 24h/24 – Aéroport, Gare, Alsace</title>
+  <meta name="description" content="Taxi Horizon, votre taxi à Strasbourg disponible 24h/24 et 7j/7. Réservez votre course vers l'aéroport d'Entzheim, la gare ou partout en Alsace. Berline ou Van Mercedes." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-taxi">TAXI</span>
+        <span class="logo-horizon">HORIZON</span>
+      </a>
+      <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">ACCUEIL</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:0781692524" class="nav-phone">07 81 69 25 24</a>
+        <a href="reservation.html" class="btn-nav-gold">Réserver</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-main">
+    <img src="taxi-horizon.png" alt="Taxi Horizon Strasbourg – Mercedes C220d" class="hero-bg-img" />
+    <div class="hero-overlay"></div>
+    <div class="hero-caption">
+      <p class="hero-eyebrow">Taxi Strasbourg – Disponible 24h/24</p>
+      <h1>Votre taxi à Strasbourg<br><em>rapide, fiable et confortable</em></h1>
+      <div class="hero-cta-row">
+        <a href="reservation.html" class="btn-gold">Réserver maintenant</a>
+        <a href="tel:0781692524" class="btn-white-outline">07 81 69 25 24</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VEHICLE CHOICE ===== -->
+  <section class="vehicles-section">
+    <div class="vehicles-header">
+      <p class="eyebrow">Choisissez votre véhicule</p>
+      <h2>Nos véhicules disponibles</h2>
+      <p>Berline ou Van, nos Mercedes récentes sont disponibles 24h/24 et 7j/7 pour tous vos déplacements à Strasbourg et en Alsace.</p>
+    </div>
+    <div class="vehicles-grid">
+
+      <!-- Berline -->
+      <div class="vehicle-card">
+        <div class="vehicle-img-wrap">
+          <img src="taxi-horizon.png" alt="Berline Mercedes – Taxi Horizon Strasbourg" />
+          <span class="vehicle-badge">Disponible</span>
+        </div>
+        <div class="vehicle-body">
+          <h3>Berline Mercedes</h3>
+          <p class="vehicle-subtitle">Mercedes Classe C / Classe E</p>
+          <ul class="vehicle-features">
+            <li>Jusqu'à 4 passagers</li>
+            <li>3 bagages en soute</li>
+            <li>Climatisation & WiFi à bord</li>
+            <li>Idéale pour gare, aéroport, ville</li>
+            <li>Prise en charge immédiate ou planifiée</li>
+          </ul>
+          <a href="reservation.html?vehicule=berline" class="btn-gold" style="width:100%;text-align:center;display:block;">Réserver cette berline</a>
+        </div>
+      </div>
+
+      <!-- Van -->
+      <div class="vehicle-card">
+        <div class="vehicle-img-wrap">
+          <div class="vehicle-img-placeholder">
+            <span>🚐</span>
+            <p>Mercedes Van</p>
+          </div>
+          <span class="vehicle-badge">Disponible</span>
+        </div>
+        <div class="vehicle-body">
+          <h3>Van Mercedes</h3>
+          <p class="vehicle-subtitle">Mercedes Classe V / Vito</p>
+          <ul class="vehicle-features">
+            <li>Jusqu'à 8 passagers</li>
+            <li>Grand coffre – nombreux bagages</li>
+            <li>Climatisation & WiFi à bord</li>
+            <li>Idéal pour groupes, familles, aéroport</li>
+            <li>Navettes entreprises & événements</li>
+          </ul>
+          <a href="reservation.html?vehicule=van" class="btn-gold" style="width:100%;text-align:center;display:block;">Réserver ce van</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-main">
+    <div class="about-text-col">
+      <p class="eyebrow">Taxi Strasbourg</p>
+      <h2>TAXI HORIZON,<br>VOTRE TAXI À STRASBOURG<br><span class="text-gold">et toute la région Alsace</span></h2>
+      <p>Au cœur de Strasbourg et de la métropole alsacienne, de Sélestat à Colmar, jusqu'à Bâle et l'Allemagne, <strong>Taxi Horizon</strong> assure vos déplacements du quotidien comme vos trajets longue distance, en toute simplicité.</p>
+      <p>Que ce soit pour un transfert vers l'aéroport d'Entzheim, la gare de Strasbourg, un rendez-vous médical ou un déplacement professionnel, notre équipe de chauffeurs formés et disponibles vous prend en charge rapidement.</p>
+      <p><strong>Taxi Horizon</strong> vous garantit ponctualité, confort et tarifs conformes à la réglementation taxi en vigueur en Alsace.</p>
+      <a href="services.html" class="btn-gold-outline">Découvrir nos services</a>
+    </div>
+    <div class="about-img-col">
+      <img src="taxi-horizon.png" alt="Taxi Horizon – Mercedes à Strasbourg" />
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">24</span>
+      <span class="stat-label">heures sur 24</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">365</span>
+      <span class="stat-label">jours par an</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">600</span>
+      <span class="stat-label">clients fidèles</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">4,9</span>
+      <span class="stat-label">Note Google ★</span>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section class="why-section">
+    <div class="why-left">
+      <p class="eyebrow">Pourquoi nous choisir</p>
+      <h2>POURQUOI RÉSERVER<br>UN TAXI À STRASBOURG<br>AVEC TAXI HORIZON ?</h2>
+    </div>
+    <div class="why-right">
+      <p><strong>Taxi Horizon</strong> est une société de taxi fiable, sérieuse et disponible à toute heure. Dirigée par des professionnels locaux, notre entreprise à taille humaine met un point d'honneur à assurer un service simple, efficace et ponctuel, sans surprises.</p>
+      <p>Notre flotte de véhicules récents — berlines et vans Mercedes — peut accueillir de 1 à 8 passagers. Chaque course est effectuée par un chauffeur titulaire de la carte professionnelle taxi, dans le strict respect de la réglementation en vigueur à Strasbourg et en Alsace.</p>
+      <p>Faire appel à <strong>Taxi Horizon</strong>, c'est choisir la tranquillité d'esprit. Vous n'avez qu'à monter à bord — on s'occupe du reste.</p>
+      <a href="reservation.html" class="btn-gold-outline">Réserver en ligne</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-main">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NOUS ÉCRIRE</h4>
+        <p><a href="mailto:contact@taxihorizon.fr">contact@taxihorizon.fr</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>NOUS APPELER</h4>
+        <p><a href="tel:0781692524">07 81 69 25 24</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>ZONE D'INTERVENTION</h4>
+        <p>Strasbourg & toute l'Alsace<br>Gare de Strasbourg<br>Aéroport Entzheim</p>
+      </div>
+      <div class="footer-col footer-col--cta">
+        <a href="reservation.html" class="btn-gold">Réserver en ligne</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Taxi Horizon Strasbourg – <a href="faq.html">FAQ</a> – <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

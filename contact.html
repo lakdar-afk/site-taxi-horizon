@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Taxi Horizon Strasbourg | 07 81 69 25 24</title>
+  <meta name="description" content="Contactez Taxi Horizon pour réserver votre taxi à Strasbourg. Téléphone : 07 81 69 25 24. Zone d'intervention : Strasbourg, Alsace, Gare, Aéroport Entzheim." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-taxi">TAXI</span>
+        <span class="logo-horizon">HORIZON</span>
+      </a>
+      <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">ACCUEIL</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html" class="active">CONTACT</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:0781692524" class="nav-phone">07 81 69 25 24</a>
+        <a href="reservation.html" class="btn-nav-gold">Réserver</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="contact-hero">
+    <p class="eyebrow">Nous contacter</p>
+    <h1>Taxi Horizon – Strasbourg</h1>
+    <p>Disponible 24h/24, 7j/7. Réservez par téléphone, en ligne ou par e-mail.</p>
+  </section>
+
+  <!-- ===== INFOS + FORMULAIRE ===== -->
+  <div class="contact-body">
+
+    <!-- Infos de contact -->
+    <div class="contact-info-panel">
+      <h2>Nos coordonnées</h2>
+
+      <div class="contact-info-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text">
+          <h4>Téléphone</h4>
+          <a href="tel:0781692524">07 81 69 25 24</a>
+          <p>Disponible 24h/24 · 7j/7</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text">
+          <h4>E-mail</h4>
+          <a href="mailto:contact@taxihorizon.fr">contact@taxihorizon.fr</a>
+          <p>Réponse sous 24h</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text">
+          <h4>Zone d'intervention</h4>
+          <p>Strasbourg et toute l'Alsace<br>Gare de Strasbourg<br>Aéroport Strasbourg-Entzheim</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="ci-icon">🕐</div>
+        <div class="ci-text">
+          <h4>Horaires</h4>
+          <p>24 heures sur 24<br>365 jours par an<br>Dimanches & jours fériés inclus</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="ci-icon">🚗</div>
+        <div class="ci-text">
+          <h4>Véhicules</h4>
+          <p>Berline Mercedes (1–4 passagers)<br>Van Mercedes (1–8 passagers)</p>
+        </div>
+      </div>
+
+      <!-- Bouton Réserver -->
+      <div style="margin-top:32px;">
+        <a href="#reservation-form" class="btn-gold" style="display:inline-block;width:100%;text-align:center;">
+          Faire une demande de réservation ↓
+        </a>
+        <a href="reservation.html" class="btn-white-outline" style="display:inline-block;width:100%;text-align:center;margin-top:10px;">
+          Estimer le prix de ma course
+        </a>
+      </div>
+    </div>
+
+    <!-- Formulaire de contact -->
+    <div class="contact-form-panel" id="reservation-form">
+      <h2>Demande de réservation</h2>
+      <p class="sub">Complétez le formulaire ci-dessous, nous vous rappelons rapidement pour confirmer votre course.</p>
+
+      <form class="contact-form-light" onsubmit="handleSubmit(event)">
+        <div class="fg fg-row">
+          <div class="fg">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+          </div>
+          <div class="fg">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+          </div>
+        </div>
+        <div class="fg">
+          <label for="telephone">Numéro de téléphone *</label>
+          <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" required />
+        </div>
+        <div class="fg">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.fr" />
+        </div>
+        <div class="fg">
+          <label for="message">Votre message ou détails de la course *</label>
+          <textarea id="message" name="message" rows="6"
+            placeholder="Ex : Je souhaite un taxi pour le lundi 5 mai à 7h30, départ Strasbourg Centre, arrivée Aéroport Entzheim. 2 personnes, 2 bagages."
+            required></textarea>
+        </div>
+        <button type="submit" class="btn-gold full-width">Envoyer ma demande</button>
+        <p style="font-size:0.72rem;color:#aaa;margin-top:12px;text-align:center;line-height:1.6;">
+          Pour une réservation immédiate, appelez directement le
+          <a href="tel:0781692524" style="color:var(--gold);font-weight:700;">07 81 69 25 24</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-main">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NOUS ÉCRIRE</h4>
+        <p><a href="mailto:contact@taxihorizon.fr">contact@taxihorizon.fr</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>NOUS APPELER</h4>
+        <p><a href="tel:0781692524">07 81 69 25 24</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>ZONE D'INTERVENTION</h4>
+        <p>Strasbourg & toute l'Alsace<br>Gare de Strasbourg<br>Aéroport Entzheim</p>
+      </div>
+      <div class="footer-col footer-col--cta">
+        <a href="reservation.html" class="btn-gold">Réserver en ligne</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Taxi Horizon Strasbourg – <a href="faq.html">FAQ</a> – <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+      const prenom = document.getElementById('prenom').value;
+      alert('Merci ' + prenom + ' ! Votre demande a bien été envoyée. Nous vous rappelons dans les plus brefs délais au numéro indiqué.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

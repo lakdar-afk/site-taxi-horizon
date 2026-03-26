@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réserver un Taxi à Strasbourg – Taxi Horizon | Estimation de prix</title>
+  <meta name="description" content="Réservez votre taxi à Strasbourg en ligne. Estimation de prix instantanée pour vos courses vers l'aéroport, la gare ou partout en Alsace." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .leaflet-container { background: #1a1a1a; }
+    .neighborhood-label {
+      background: rgba(17,17,17,0.9) !important;
+      border: 1px solid #b8963e !important;
+      color: #fff !important;
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      padding: 4px 10px !important;
+      border-radius: 3px !important;
+      box-shadow: none !important;
+      white-space: nowrap !important;
+    }
+    .neighborhood-label::before { display: none !important; }
+    .landmark-popup .leaflet-popup-content-wrapper {
+      background: rgba(17,17,17,0.95);
+      border: 1px solid #b8963e;
+      border-radius: 4px;
+      color: #fff;
+    }
+    .landmark-popup .leaflet-popup-tip { background: #b8963e; }
+    #schedule-fields { display: none; }
+    .form-panel { max-height: calc(100vh - 62px); overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-taxi">TAXI</span>
+        <span class="logo-horizon">HORIZON</span>
+      </a>
+      <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">ACCUEIL</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:0781692524" class="nav-phone">07 81 69 25 24</a>
+        <a href="reservation.html" class="btn-nav-gold active">Réserver</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SPLIT LAYOUT ===== -->
+  <div class="reservation-wrapper">
+
+    <!-- ===== FORM PANEL ===== -->
+    <aside class="form-panel">
+      <p class="form-panel-title">Réserver votre taxi</p>
+      <p class="form-panel-sub">Remplissez le formulaire pour obtenir une estimation de tarif instantanée.</p>
+
+      <!-- Trajets rapides -->
+      <span class="f-label">Trajets fréquents</span>
+      <div class="shortcuts-row" id="shortcuts">
+        <span class="shortcut-tag" onclick="setRoute('Gare de Strasbourg','Aéroport Entzheim',25)">🚉 Gare → ✈ Aéroport</span>
+        <span class="shortcut-tag" onclick="setRoute('Aéroport Entzheim','Gare de Strasbourg',25)">✈ Aéroport → 🚉 Gare</span>
+        <span class="shortcut-tag" onclick="setRoute('Centre-Ville','Gare de Strasbourg',4)">Centre → Gare</span>
+        <span class="shortcut-tag" onclick="setRoute('Gare de Strasbourg','Institutions Européennes',5)">Gare → Parlement</span>
+      </div>
+
+      <div class="form-sep"></div>
+
+      <!-- 1. Départ / Arrivée -->
+      <span class="f-label">1. Trajet</span>
+      <span class="f-label-sm">Adresse de départ</span>
+      <input type="text" class="f-input" id="depart" placeholder="Ex : Gare de Strasbourg" oninput="calcPrice()" />
+      <span class="f-label-sm">Adresse d'arrivée</span>
+      <input type="text" class="f-input" id="arrivee" placeholder="Ex : Aéroport Entzheim" oninput="calcPrice()" />
+      <label class="check-row" style="margin-bottom:14px;">
+        <input type="checkbox" id="allerRetour" onchange="calcPrice()" />
+        <span>Aller-retour</span>
+      </label>
+
+      <div class="form-sep"></div>
+
+      <!-- 2. Quand ? -->
+      <span class="f-label">2. Quand ?</span>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn-now" onclick="setMode('now')">⚡ Immédiatement</button>
+        <button class="toggle-btn" id="btn-schedule" onclick="setMode('schedule')">📅 Planifier</button>
+      </div>
+      <div id="schedule-fields">
+        <div class="f-row">
+          <div>
+            <span class="f-label-sm">Date</span>
+            <input type="date" class="f-input" id="dateCourse" onchange="calcPrice()" />
+          </div>
+          <div>
+            <span class="f-label-sm">Heure</span>
+            <input type="time" class="f-input" id="heureCourse" onchange="calcPrice()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-sep"></div>
+
+      <!-- 3. Véhicule -->
+      <span class="f-label">3. Véhicule</span>
+      <div class="vehicle-toggle">
+        <button class="vehicle-btn active" id="btn-berline" onclick="setVehicle('berline')">
+          <span class="v-icon">🚗</span>
+          Berline
+          <span class="v-cap">1 à 4 passagers</span>
+        </button>
+        <button class="vehicle-btn" id="btn-van" onclick="setVehicle('van')">
+          <span class="v-icon">🚐</span>
+          Van
+          <span class="v-cap">1 à 8 passagers</span>
+        </button>
+      </div>
+
+      <div class="form-sep"></div>
+
+      <!-- 4. Passagers & bagages -->
+      <span class="f-label">4. Passagers & bagages</span>
+      <div class="counter-line">
+        <label>Passagers</label>
+        <div class="counter-ctrl">
+          <button class="c-btn" onclick="adjust('passengers',-1)">−</button>
+          <span class="c-val" id="passengers-val">1</span>
+          <button class="c-btn" onclick="adjust('passengers',1)">+</button>
+        </div>
+      </div>
+      <div class="counter-line">
+        <label>Bagages</label>
+        <div class="counter-ctrl">
+          <button class="c-btn" onclick="adjust('luggage',-1)">−</button>
+          <span class="c-val" id="luggage-val">0</span>
+          <button class="c-btn" onclick="adjust('luggage',1)">+</button>
+        </div>
+      </div>
+
+      <div class="form-sep"></div>
+
+      <!-- 5. Distance -->
+      <span class="f-label">5. Distance estimée</span>
+      <span class="f-label-sm">Distance approximative (km)</span>
+      <input type="number" class="f-input" id="distance" placeholder="Ex : 25" min="0" max="500" oninput="calcPrice()" />
+
+      <!-- ===== ESTIMATION ===== -->
+      <div class="price-box">
+        <span class="price-box-label">Estimation du tarif</span>
+        <span class="price-box-value" id="price-display">– €</span>
+        <span class="price-box-note" id="price-tarif">Saisissez départ, arrivée et distance</span>
+        <span class="price-box-disclaimer">Tarif indicatif basé sur les tarifs taxi réglementés de Strasbourg (prise en charge 3,10 €). Prix final selon compteur agréé.</span>
+      </div>
+
+      <button class="btn-reserve-full" onclick="confirmerReservation()">
+        Confirmer & appeler le taxi →
+      </button>
+
+      <p style="text-align:center;margin-top:14px;font-size:0.75rem;color:#555;">
+        Ou appelez directement :<br>
+        <a href="tel:0781692524" style="color:var(--gold);font-weight:700;font-size:0.9rem;">07 81 69 25 24</a>
+      </p>
+    </aside>
+
+    <!-- ===== MAP PANEL ===== -->
+    <div class="map-panel">
+      <div id="strasbourg-map"></div>
+      <div class="map-overlay-card">
+        <h3>Points de repère</h3>
+        <div class="map-legend-item">⛪ Cathédrale Notre-Dame</div>
+        <div class="map-legend-item">🚉 Gare de Strasbourg</div>
+        <div class="map-legend-item">✈ Aéroport d'Entzheim</div>
+        <div class="map-legend-item" style="border-top:1px solid #333;padding-top:8px;margin-top:4px;color:#777;font-size:0.68rem;">
+          Survolez un quartier pour le voir s'illuminer
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-main">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NOUS ÉCRIRE</h4>
+        <p><a href="mailto:contact@taxihorizon.fr">contact@taxihorizon.fr</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>NOUS APPELER</h4>
+        <p><a href="tel:0781692524">07 81 69 25 24</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>ZONE D'INTERVENTION</h4>
+        <p>Strasbourg & toute l'Alsace<br>Gare de Strasbourg<br>Aéroport Entzheim</p>
+      </div>
+      <div class="footer-col footer-col--cta">
+        <a href="tel:0781692524" class="btn-gold">Appeler maintenant</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Taxi Horizon Strasbourg</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* ===== STATE ===== */
+    let timeMode = 'now';
+    let selectedVehicle = 'berline';
+    let passengers = 1;
+    let luggage = 0;
+    let knownDistance = null;
+
+    /* ===== NAV ===== */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    /* ===== FORM LOGIC ===== */
+    function setMode(mode) {
+      timeMode = mode;
+      document.getElementById('btn-now').classList.toggle('active', mode === 'now');
+      document.getElementById('btn-schedule').classList.toggle('active', mode === 'schedule');
+      document.getElementById('schedule-fields').style.display = mode === 'schedule' ? 'block' : 'none';
+      calcPrice();
+    }
+
+    function setVehicle(v) {
+      selectedVehicle = v;
+      document.getElementById('btn-berline').classList.toggle('active', v === 'berline');
+      document.getElementById('btn-van').classList.toggle('active', v === 'van');
+      calcPrice();
+    }
+
+    function adjust(type, delta) {
+      if (type === 'passengers') {
+        passengers = Math.max(1, Math.min(8, passengers + delta));
+        document.getElementById('passengers-val').textContent = passengers;
+      } else {
+        luggage = Math.max(0, Math.min(20, luggage + delta));
+        document.getElementById('luggage-val').textContent = luggage;
+      }
+      calcPrice();
+    }
+
+    function setRoute(from, to, dist) {
+      document.getElementById('depart').value = from;
+      document.getElementById('arrivee').value = to;
+      document.getElementById('distance').value = dist;
+      knownDistance = dist;
+      calcPrice();
+    }
+
+    /* ===== PRICE CALCULATION ===== */
+    function getHourAndDay() {
+      if (timeMode === 'now') {
+        const now = new Date();
+        return { hour: now.getHours(), day: now.getDay() };
+      }
+      const d = document.getElementById('dateCourse').value;
+      const h = document.getElementById('heureCourse').value;
+      if (!d || !h) {
+        const now = new Date();
+        return { hour: now.getHours(), day: now.getDay() };
+      }
+      const date = new Date(d + 'T' + h);
+      return { hour: date.getHours(), day: date.getDay() };
+    }
+
+    function calcPrice() {
+      const depart  = document.getElementById('depart').value.trim();
+      const arrivee = document.getElementById('arrivee').value.trim();
+      const distInput = parseFloat(document.getElementById('distance').value) || 0;
+      const isRoundTrip = document.getElementById('allerRetour').checked;
+
+      if (!depart || !arrivee || distInput <= 0) {
+        document.getElementById('price-display').textContent = '– €';
+        document.getElementById('price-tarif').textContent = 'Saisissez départ, arrivée et distance';
+        return;
+      }
+
+      const dist = distInput;
+      const { hour, day } = getHourAndDay();
+
+      // Nuit = avant 7h ou à partir de 19h, dimanche = day 0
+      const isNight    = hour < 7 || hour >= 19;
+      const isSunday   = day === 0;
+      const nightRate  = isNight || isSunday;
+
+      // Tarifs réglementés Strasbourg
+      let prixKm;
+      let tarifLetter;
+      if (isRoundTrip) {
+        prixKm = nightRate ? 1.43 : 1.01;
+        tarifLetter = nightRate ? 'B' : 'A';
+      } else {
+        prixKm = nightRate ? 2.86 : 2.02;
+        tarifLetter = nightRate ? 'D' : 'C';
+      }
+
+      // Calcul de base
+      let prix = 3.10 + (dist * prixKm);
+
+      // Supplément Van (+15%)
+      if (selectedVehicle === 'van') prix *= 1.15;
+
+      // Supplément passagers (à partir du 5e)
+      if (passengers > 4) prix += (passengers - 4) * 4.00;
+
+      // Supplément bagages (au-delà de 3)
+      if (luggage > 3) prix += (luggage - 3) * 2.00;
+
+      // Tarif minimum
+      prix = Math.max(prix, 8.00);
+
+      // Fourchette ±10%
+      const low  = Math.round(prix * 10) / 10;
+      const high = Math.round(prix * 1.10 * 10) / 10;
+
+      const periodeLabel = nightRate
+        ? (isSunday ? 'Dimanche (tarif nuit/dimanche)' : 'Horaire nuit 19h–7h')
+        : 'Horaire jour 7h–19h';
+
+      document.getElementById('price-display').textContent =
+        low.toFixed(0) + ' – ' + high.toFixed(0) + ' €';
+      document.getElementById('price-tarif').textContent =
+        'Tarif ' + tarifLetter + ' · ' + prixKm.toFixed(2) + ' €/km · ' + periodeLabel;
+    }
+
+    function confirmerReservation() {
+      const depart  = document.getElementById('depart').value.trim();
+      const arrivee = document.getElementById('arrivee').value.trim();
+      const price   = document.getElementById('price-display').textContent;
+      if (!depart || !arrivee) {
+        alert('Veuillez indiquer une adresse de départ et d\'arrivée.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        'Bonjour Taxi Horizon,\n\nJe souhaite réserver un taxi.\n\n' +
+        'Départ : ' + depart + '\nArrivée : ' + arrivee + '\n' +
+        'Véhicule : ' + (selectedVehicle === 'berline' ? 'Berline Mercedes' : 'Van Mercedes') + '\n' +
+        'Passagers : ' + passengers + '\nBagages : ' + luggage + '\n' +
+        (document.getElementById('allerRetour').checked ? 'Aller-retour\n' : 'Aller simple\n') +
+        'Estimation : ' + price + '\n\nMerci.'
+      );
+      window.location.href = 'tel:0781692524';
+    }
+
+    /* ===== URL PARAMS (pré-sélection véhicule) ===== */
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('vehicule') === 'van') setVehicle('van');
+
+    /* ===== LEAFLET MAP ===== */
+    const map = L.map('strasbourg-map', {
+      center: [48.578, 7.748],
+      zoom: 13,
+      zoomControl: true,
+      attributionControl: true
+    });
+
+    // Fond de carte sombre
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      maxZoom: 19,
+      subdomains: 'abcd'
+    }).addTo(map);
+
+    // === Landmarks ===
+    const landmarks = [
+      { lat: 48.5818, lng: 7.7508, name: 'Cathédrale Notre-Dame de Strasbourg', icon: '⛪', sub: 'Centre historique' },
+      { lat: 48.5851, lng: 7.7353, name: 'Gare de Strasbourg', icon: '🚉', sub: 'TGV · Intercités · RER' },
+      { lat: 48.5383, lng: 7.6281, name: 'Aéroport Strasbourg-Entzheim', icon: '✈', sub: 'SXB – International' }
+    ];
+
+    landmarks.forEach(lm => {
+      const divIcon = L.divIcon({
+        html: `<div style="
+          background:#111111;
+          border:2px solid #b8963e;
+          border-radius:50%;
+          width:46px;height:46px;
+          display:flex;align-items:center;justify-content:center;
+          font-size:1.2rem;
+          box-shadow:0 2px 12px rgba(0,0,0,0.6);
+          cursor:pointer;
+        ">${lm.icon}</div>`,
+        className: '',
+        iconSize: [46, 46],
+        iconAnchor: [23, 23],
+        popupAnchor: [0, -26]
+      });
+
+      const marker = L.marker([lm.lat, lm.lng], { icon: divIcon }).addTo(map);
+
+      marker.bindPopup(`
+        <div style="font-family:'Montserrat',sans-serif;padding:2px;">
+          <div style="font-size:1.1rem;margin-bottom:4px;">${lm.icon}</div>
+          <strong style="color:#b8963e;font-size:0.82rem;letter-spacing:0.5px;">${lm.name}</strong><br>
+          <span style="font-size:0.72rem;color:#aaa;">${lm.sub}</span><br>
+          <a href="tel:0781692524" style="color:#b8963e;font-weight:700;font-size:0.8rem;margin-top:6px;display:block;">
+            📞 07 81 69 25 24
+          </a>
+        </div>
+      `, { className: 'landmark-popup', maxWidth: 220 });
+
+      marker.bindTooltip(lm.name, {
+        permanent: false,
+        direction: 'top',
+        offset: [0, -28],
+        className: 'neighborhood-label'
+      });
+    });
+
+    // === Quartiers ===
+    const quartiers = [
+      { name: 'Centre-Ville',      lat: 48.5834, lng: 7.7508, r: 620 },
+      { name: 'Petite France',     lat: 48.5797, lng: 7.7432, r: 330 },
+      { name: 'Neustadt',          lat: 48.5876, lng: 7.7580, r: 480 },
+      { name: 'Esplanade',         lat: 48.5855, lng: 7.7745, r: 470 },
+      { name: 'Robertsau',         lat: 48.6062, lng: 7.7782, r: 720 },
+      { name: 'Wacken',            lat: 48.5945, lng: 7.7620, r: 480 },
+      { name: 'Orangerie',         lat: 48.5916, lng: 7.7740, r: 560 },
+      { name: 'Cronenbourg',       lat: 48.5972, lng: 7.7290, r: 820 },
+      { name: 'Hautepierre',       lat: 48.6048, lng: 7.7005, r: 730 },
+      { name: 'Koenigshoffen',     lat: 48.5783, lng: 7.7105, r: 700 },
+      { name: 'Neudorf',           lat: 48.5648, lng: 7.7618, r: 680 },
+      { name: 'Meinau',            lat: 48.5548, lng: 7.7490, r: 600 },
+      { name: 'Montagne Verte',    lat: 48.5672, lng: 7.7195, r: 620 },
+      { name: 'Port du Rhin',      lat: 48.5712, lng: 7.7895, r: 560 },
+      { name: 'Krutenau',          lat: 48.5762, lng: 7.7595, r: 380 }
+    ];
+
+    const normalStyle = {
+      color: 'rgba(184,150,62,0.25)',
+      fillColor: 'rgba(184,150,62,0.04)',
+      fillOpacity: 0.6,
+      weight: 1
+    };
+    const hoverStyle = {
+      color: '#b8963e',
+      fillColor: 'rgba(184,150,62,0.28)',
+      fillOpacity: 0.85,
+      weight: 2
+    };
+
+    quartiers.forEach(q => {
+      const circle = L.circle([q.lat, q.lng], {
+        ...normalStyle,
+        radius: q.r
+      }).addTo(map);
+
+      circle.bindTooltip(q.name, {
+        permanent: false,
+        direction: 'center',
+        className: 'neighborhood-label',
+        opacity: 1
+      });
+
+      circle.on('mouseover', function() {
+        this.setStyle(hoverStyle);
+        this.openTooltip();
+        this.bringToFront();
+      });
+      circle.on('mouseout', function() {
+        this.setStyle(normalStyle);
+        this.closeTooltip();
+      });
+      circle.on('click', function() {
+        const depart = document.getElementById('depart');
+        if (!depart.value) {
+          depart.value = q.name + ', Strasbourg';
+        } else {
+          document.getElementById('arrivee').value = q.name + ', Strasbourg';
+        }
+        calcPrice();
+      });
+    });
+
+    // Ajout ligne décorative Gare ↔ Aéroport
+    L.polyline(
+      [[48.5851, 7.7353], [48.5383, 7.6281]],
+      { color: 'rgba(184,150,62,0.35)', weight: 2, dashArray: '6,8' }
+    ).addTo(map).bindTooltip('Gare → Aéroport (~25 km | ~45–50 €)', {
+      className: 'neighborhood-label',
+      sticky: true
+    });
+  </script>
+</body>
+</html>
